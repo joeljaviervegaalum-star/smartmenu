@@ -1,0 +1,126 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: #f7f7f7;
+  color: #333;
+  line-height: 1.5;
+}
+
+header {
+  background-color: #d32f2f;
+  color: white;
+  text-align: center;
+  padding: 2rem;
+  border-radius: 0 0 20px 20px;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+.menu, .admin {
+  padding: 2rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+section h2 {
+  border-bottom: 3px solid #d32f2f;
+  margin-bottom: 1rem;
+  padding-bottom: 0.3rem;
+}
+
+.dish {
+  background: white;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.dish.soldout {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+/* --- Precio en menú de usuario --- */
+.menu .dish .price {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  font-weight: bold;
+  color: #d32f2f;
+}
+
+/* --- Administración --- */
+.admin .form-section form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.admin .form-section input {
+  flex: 1;
+  padding: 0.7rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+button {
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #b71c1c;
+}
+
+/* --- Lista de platos en admin: precio a la derecha --- */
+.admin .list-section .dish {
+  display: flex;                 /* fila flexible */
+  justify-content: space-between; /* separa nombre/botón de precio */
+  align-items: center;           /* alinea verticalmente */
+  padding: 0.5rem 1rem;
+  gap: 1rem;
+}
+
+.admin .list-section .dish .info {
+  display: flex;
+  flex-direction: column;        /* nombre y botón apilados verticalmente */
+  gap: 0.5rem;
+}
+
+.admin .list-section .dish button {
+  align-self: flex-start;        /* botón alineado a la izquierda */
+  background-color: #333;
+  color: white;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.admin .list-section .dish .price {
+  font-weight: bold;
+  color: #d32f2f;               /* precio alineado a la derecha por flex */
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: #222;
+  color: white;
+  margin-top: 2rem;
+  border-radius: 20px 20px 0 0;
+}

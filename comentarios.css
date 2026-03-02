@@ -1,0 +1,78 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background: linear-gradient(to bottom right, #d32f2f, #ff6f61);
+  min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: rgba(0, 0, 0, 0.2);
+  color: white;
+  text-align: center;
+  padding: 2rem;
+  backdrop-filter: blur(4px);
+}
+
+/* ===== CONTENIDO ===== */
+main {
+  padding: 2rem;
+  display: grid;
+  gap: 2rem;
+}
+
+/* ===== TARJETAS ===== */
+.form-section,
+.comments-section {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* ===== FORMULARIO ===== */
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+input, select, textarea {
+  padding: 0.7rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* ===== BOTÓN ===== */
+button {
+  background: #d32f2f;
+  color: white;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #b71c1c;
+}
+
+/* ===== COMENTARIOS ===== */
+.comment {
+  border-bottom: 1px solid #ddd;
+  padding: 1rem 0;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 1rem;
+  color: white;
+  margin-top: 2rem;
+}

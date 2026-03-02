@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartMenu - Administració</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🧑‍🍳 Panell d'Administració</h1>
+    <p>Gestiona el menú del restaurant</p>
+  </header>
+
+  <main class="admin">
+    <section class="form-section">
+      <h2>Afegir nou plat</h2>
+      <form id="dishForm">
+        <input type="text" id="dishName" placeholder="Nom del plat" required>
+        <input type="text" id="dishDesc" placeholder="Descripció" required>
+        <input type="text" id="dishPrice" placeholder="Preu (€)" required>
+        <button type="submit">Afegir Plat</button>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <h2>Llista de Plats</h2>
+      <div id="dishList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 SmartMenu | Administració</p>
+  </footer>
+
+  <script src="admin.js"></script>
+</body>
+</html>

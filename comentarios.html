@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartMenu - Opinió dels Clients</title>
+  <link rel="stylesheet" href="comentarios.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>⭐ Opinió dels Clients</h1>
+    <p>Ajuda'ns a millorar el servei</p>
+  </header>
+
+  <main>
+
+    <section class="form-section">
+      <h2>Deixa el teu comentari</h2>
+
+      <form id="commentForm">
+        <input type="text" id="name" placeholder="El teu nom" required>
+
+        <select id="rating" required>
+          <option value="">Valoració</option>
+          <option value="5">⭐⭐⭐⭐⭐ Excel·lent</option>
+          <option value="4">⭐⭐⭐⭐ Molt bo</option>
+          <option value="3">⭐⭐⭐ Bé</option>
+          <option value="2">⭐⭐ Regular</option>
+          <option value="1">⭐ Dolent</option>
+        </select>
+
+        <textarea id="comment" placeholder="Què t'ha agradat?" required></textarea>
+
+        <button type="submit">Enviar Opinió</button>
+      </form>
+    </section>
+
+    <section class="comments-section">
+      <h2>Comentaris dels Clients</h2>
+      <div id="commentsList"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2025 SmartMenu · Sistema de valoracions</p>
+  </footer>
+
+<script>
+const form = document.getElementById("commentForm");
+const list = document.getElementById("commentsList");
+
+function loadComments() {
+  const comments = JSON.parse(localStorage.getItem("smartmenu_comments")) || [];
+  list.innerHTML = "";
+
+  comments.forEach(c => {
+    const div = document.createElement("div");
+    div.className = "comment";
+    div.innerHTML = `
+      <h3>${c.name} — ${"⭐".repeat(c.rating)}</h3>
+      <p>${c.text}</p>
+    `;
+    list.appendChild(div);
+  });
+}
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const rating = document.getElementById("rating").value;
+  const text = document.getElementById("comment").value;
+
+  const comments = JSON.parse(localStorage.getItem("smartmenu_comments")) || [];
+
+  comments.push({ name, rating, text });
+  localStorage.setItem("smartmenu_comments", JSON.stringify(comments));
+
+  form.reset();
+  loadComments();
+});
+
+loadComments();
+</script>
+
+</body>
+</html>
